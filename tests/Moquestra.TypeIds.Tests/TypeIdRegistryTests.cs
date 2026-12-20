@@ -367,6 +367,41 @@ namespace Moquestra.TypeIds.Tests
         }
 
         [Fact]
+        public void ComputeId_WithAlias_ReturnsIdMappedByAliasRegistration()
+        {
+            var registry = new TypeIdRegistry();
+
+            registry.Add(typeof(string), "Alias");
+
+            Assert.True(registry.TryGetId(typeof(string), out var id));
+            Assert.Equal(id, TypeIdRegistry.ComputeId("Alias"));
+        }
+
+        [Fact]
+        public void ComputeId_WithFullName_ReturnsIdComputedForTheType()
+        {
+            var registry = new TypeIdRegistry();
+
+            registry.Add(typeof(ComputedMessage));
+
+            Assert.True(registry.TryGetId(typeof(ComputedMessage), out var id));
+            Assert.Equal(id, TypeIdRegistry.ComputeId(typeof(ComputedMessage).FullName!));
+        }
+
+        [Fact]
+        public void ComputeId_WithNullName_ThrowsArgumentNullException()
+        {
+            Assert.Throws<ArgumentNullException>(() => TypeIdRegistry.ComputeId((string)null!));
+        }
+
+        [Fact]
+        public void ComputeId_WithEmptyOrWhitespaceOnlyName_ThrowsArgumentException()
+        {
+            Assert.Throws<ArgumentException>(() => TypeIdRegistry.ComputeId(string.Empty));
+            Assert.Throws<ArgumentException>(() => TypeIdRegistry.ComputeId("   "));
+        }
+
+        [Fact]
         public void Add_WithAlias_MapsIdComputedFromAlias()
         {
             var registry = new TypeIdRegistry();
