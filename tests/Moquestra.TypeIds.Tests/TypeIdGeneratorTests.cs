@@ -2091,7 +2091,6 @@ namespace Moquestra.TypeIds.Tests
                     if (key == "build_property.RootNamespace")
                     {
                         value = _rootNamespace;
-
                         return true;
                     }
 

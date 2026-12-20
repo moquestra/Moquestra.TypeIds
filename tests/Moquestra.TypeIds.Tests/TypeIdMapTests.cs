@@ -5,6 +5,7 @@ using System.Reflection.Emit;
 using Xunit;
 
 using Moquestra.TypeIds;
+
 using Moquestra.TypeIds.Tests.Generated;
 
 [assembly: TypeIdMapName("Moquestra.TypeIds.Tests.Generated.SessionIds", Domain = "Session")]
@@ -146,7 +147,9 @@ namespace Moquestra.TypeIds.Tests
             var module = assembly.DefineDynamicModule("Main");
             var outer = module.DefineType("Moquestra.TypeIds.Tests.TypeIdRegistryTests", TypeAttributes.Public);
             var nested = outer.DefineNestedType("AnnotatedMessage", TypeAttributes.NestedPublic);
+
             outer.CreateType();
+
             var doppelganger = nested.CreateType()!;
 
             Assert.Equal(typeof(TypeIdRegistryTests.AnnotatedMessage).FullName, doppelganger.FullName);

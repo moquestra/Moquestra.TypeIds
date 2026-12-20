@@ -156,9 +156,13 @@ namespace Moquestra.TypeIds
         private void Add(Type type, TypeIdAttribute attribute)
         {
             if (attribute.Alias is null)
+            {
                 Add(type, attribute.Id == 0 ? ComputeId(type) : attribute.Id);
+            }
             else
+            {
                 Add(type, attribute.Alias);
+            }
         }
 
         /// <summary>

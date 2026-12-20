@@ -378,8 +378,8 @@ namespace Moquestra.TypeIds.SourceGenerator
 
         private static bool CanPreserveIdentifierCharacter(char value)
         {
-            return SyntaxFacts.IsIdentifierPartCharacter(value)
-                && CharUnicodeInfo.GetUnicodeCategory(value) != UnicodeCategory.Format;
+            return SyntaxFacts.IsIdentifierPartCharacter(value) &&
+                   CharUnicodeInfo.GetUnicodeCategory(value) != UnicodeCategory.Format;
         }
 
         // The domain is used as a class name prefix exactly as spelled, so only the
@@ -467,9 +467,13 @@ namespace Moquestra.TypeIds.SourceGenerator
             foreach (var mapping in mappings)
             {
                 if (mapping.Candidate.Domain is null)
+                {
                     hasDefaultDomain = true;
+                }
                 else
+                {
                     declaredDomains.Add(mapping.Candidate.Domain);
+                }
             }
 
             if (hasDefaultDomain)
@@ -488,9 +492,13 @@ namespace Moquestra.TypeIds.SourceGenerator
                     continue;
 
                 if (candidate.Domain is null)
+                {
                     hasDefaultDeclaration = true;
+                }
                 else
+                {
                     declaredDomainNames.Add(candidate.Domain);
+                }
             }
 
             // Warn once at the first declaration of each additional casing variant.
