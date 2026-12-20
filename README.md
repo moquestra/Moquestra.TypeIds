@@ -17,8 +17,8 @@ Use it when you need a small, stable identifier for a .NET type:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Moquestra.TypeIds" Version="1.2.0" />
-  <PackageReference Include="Moquestra.TypeIds.SourceGenerator" Version="1.2.0" PrivateAssets="all" />
+  <PackageReference Include="Moquestra.TypeIds" Version="1.3.0" />
+  <PackageReference Include="Moquestra.TypeIds.SourceGenerator" Version="1.3.0" PrivateAssets="all" />
 </ItemGroup>
 ```
 
@@ -77,9 +77,12 @@ var kickLabel = sessionMapId switch
     _ => "unknown",
 };
 
+var computedKickId = TypeIdRegistry.ComputeId("Session.Kick");
+
 Console.WriteLine($"typeof(LoginRequest) -> {id}");
 Console.WriteLine($"typeof(HeartbeatCommand) -> {heartbeatId}");
 Console.WriteLine($"typeof(KickNotification) -> {kickId}");
+Console.WriteLine($"ComputeId(\"Session.Kick\") -> {computedKickId}");
 Console.WriteLine($"SessionIds: typeof(KickNotification) -> {sessionMapId}");
 Console.WriteLine($"SessionIds.KickNotification -> {kickLabel}");
 Console.WriteLine($"2 -> {type}");
@@ -91,6 +94,7 @@ Output:
 typeof(LoginRequest) -> 1
 typeof(HeartbeatCommand) -> -416631049
 typeof(KickNotification) -> -2036228135
+ComputeId("Session.Kick") -> -2036228135
 SessionIds: typeof(KickNotification) -> -2036228135
 SessionIds.KickNotification -> kick
 2 -> Moquestra.TypeIds.Sample.LoginResponse
@@ -111,9 +115,9 @@ SessionIds.KickNotification -> kick
 
 ## ID computation
 
-A computed ID is the 32-bit FNV-1a hash of the UTF-8 bytes of the type's full name, or of the alias when one is declared, with the sign bit forced so the result is always negative. This algorithm is a compatibility contract for 1.x, so peers in other languages can reproduce the same IDs.
+A computed ID is the 32-bit FNV-1a hash of the UTF-8 bytes of the type's full name, or of the alias when one is declared, with the sign bit forced so the result is always negative. This algorithm is a compatibility contract for 1.x, so peers in other languages can reproduce the same IDs. Use `TypeIdRegistry.ComputeId(string)` to compute an ID from a full name or alias without registering a type.
 
-Lookups always take a `Type` or an ID; an alias is consumed when the ID is computed at registration or generation time and plays no part in lookups.
+Lookups take a `Type` or an ID, not an alias.
 
 ## Source generator
 
