@@ -162,6 +162,24 @@ namespace Moquestra.TypeIds
         }
 
         /// <summary>
+        /// Computes the same ID that the registry derives from a type's full name or alias.
+        /// </summary>
+        /// <param name="name">The name used to compute the ID. Cannot be <see langword="null"/>, empty, or whitespace-only.</param>
+        /// <returns>The computed ID, which is always negative.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="name"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException"><paramref name="name"/> is empty or whitespace-only.</exception>
+        public static int ComputeId(string name)
+        {
+            if (name is null)
+                throw new ArgumentNullException(nameof(name));
+
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be empty or whitespace-only.", nameof(name));
+
+            return TypeIdHelpers.ComputeId(name);
+        }
+
+        /// <summary>
         /// Computes a deterministic ID from the type's full name.
         /// The sign bit is always set so the result is negative and never 0, separating computed IDs
         /// from manual IDs, which are positive by convention.

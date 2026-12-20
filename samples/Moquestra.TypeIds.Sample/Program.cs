@@ -74,9 +74,12 @@ namespace Moquestra.TypeIds.Sample
             registry.TryGetId(typeof(KickNotification), out var kickId);
             registry.TryGetType(2, out var type);
 
+            var computedKickId = TypeIdRegistry.ComputeId("Session.Kick");
+
             Console.WriteLine($"typeof(LoginRequest) -> {id}");
             Console.WriteLine($"typeof(HeartbeatCommand) -> {heartbeatId}");
             Console.WriteLine($"typeof(KickNotification) -> {kickId}");
+            Console.WriteLine($"ComputeId(\"Session.Kick\") -> {computedKickId}");
             Console.WriteLine($"SessionIds: typeof(KickNotification) -> {sessionMapId}");
             Console.WriteLine($"SessionIds.KickNotification -> {kickLabel}");
             Console.WriteLine($"2 -> {type}");
