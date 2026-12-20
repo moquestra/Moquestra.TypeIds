@@ -12,9 +12,7 @@ namespace Moquestra.TypeIds.Hashing
             var hash = OffsetBasis;
 
             foreach (var b in bytes)
-            {
                 hash = unchecked((hash ^ b) * Prime);
-            }
 
             return hash;
         }

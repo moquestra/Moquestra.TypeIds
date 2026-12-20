@@ -108,7 +108,7 @@ dotnet_style_prefer_auto_properties = true:silent
 dotnet_style_prefer_conditional_expression_over_assignment = true:silent
 dotnet_style_prefer_conditional_expression_over_return = true:silent
 dotnet_style_prefer_compound_assignment = true:suggestion
-dotnet_style_operator_placement_when_wrapping = beginning_of_line
+dotnet_style_operator_placement_when_wrapping = end_of_line
 dotnet_code_quality_unused_parameters = all:suggestion
 csharp_style_inlined_variable_declaration = true:suggestion
 csharp_style_deconstructed_variable_declaration = true:suggestion
@@ -186,6 +186,10 @@ dotnet_naming_symbols.local_symbols.applicable_accessibilities = local
 dotnet_naming_symbols.private_fields_symbols.applicable_kinds = field
 dotnet_naming_symbols.private_fields_symbols.applicable_accessibilities = private,private_protected
 
+dotnet_naming_symbols.public_static_readonly_fields_symbols.applicable_kinds = field
+dotnet_naming_symbols.public_static_readonly_fields_symbols.applicable_accessibilities = public
+dotnet_naming_symbols.public_static_readonly_fields_symbols.required_modifiers = static,readonly
+
 dotnet_naming_symbols.private_static_readonly_fields_symbols.applicable_kinds = field
 dotnet_naming_symbols.private_static_readonly_fields_symbols.applicable_accessibilities = private,private_protected
 dotnet_naming_symbols.private_static_readonly_fields_symbols.required_modifiers = static,readonly
@@ -226,6 +230,10 @@ dotnet_naming_rule.const_rule.severity = warning
 dotnet_naming_rule.async_rule.symbols = async_symbols
 dotnet_naming_rule.async_rule.style = async_method_style
 dotnet_naming_rule.async_rule.severity = warning
+
+dotnet_naming_rule.public_static_readonly_fields_rule.symbols = public_static_readonly_fields_symbols
+dotnet_naming_rule.public_static_readonly_fields_rule.style = pascal_case_style
+dotnet_naming_rule.public_static_readonly_fields_rule.severity = warning
 
 dotnet_naming_rule.private_static_readonly_fields_rule.symbols = private_static_readonly_fields_symbols
 dotnet_naming_rule.private_static_readonly_fields_rule.style = pascal_case_style
